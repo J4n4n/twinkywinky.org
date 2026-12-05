@@ -6,11 +6,14 @@
 <title>Twinky — twinkywinky.org</title>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/loaders/GLTFLoader.js":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js","three/addons/controls/OrbitControls.js":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js"}}</script>
 </head>
 <body>
-  <!-- Full-bleed stage: the canvas fills the whole viewport (100vw x 100dvh).
-       Header and bottom chrome are overlays on top of it. -->
-  <canvas id="stage"></canvas>
+  <!-- Full-bleed stage: the Three.js canvas fills the whole viewport
+       (100vw x 100dvh). Header and bottom chrome are overlays on top
+       of it. The renderer is transparent, so the dark pink gradient
+       body background shows through behind the model. -->
+  <div id="stage"></div>
   <div id="vignette"></div>
 
   <header id="top">
@@ -25,14 +28,7 @@
   </div>
 
 <script src="voice-lines.js"></script>
-<script src="rig.js"></script>
-<script>
-(function () {
-  'use strict';
-  window.addEventListener('load', function () {
-    if (window.Rig) window.Rig.init();
-  });
-})();
-</script>
+<script src="voice.js"></script>
+<script type="module" src="viewer.js"></script>
 </body>
 </html>

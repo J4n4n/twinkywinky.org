@@ -1,12 +1,11 @@
-/* Twinky — pixel character in a luxurious dark space. Round 3.
-   Genuinely full-bleed: the canvas is position:fixed, inset:0, 100vw x
-   100dvh — the spotlight, parallax stars, reflective floor and vignette
-   fill the entire viewport edge-to-edge, zero panel borders, zero inset
-   seams, zero framing lines. Header and bottom chrome are overlays.
-   The rig scales the character dynamically to the viewport height so
-   the full body + subtitle + hint + footer fit above the fold on
-   1280x800, 437x972 and 390x844. All chrome is English; the subtitle
-   line is Japanese. */
+/* Twinky — 3D character (twinky.glb) in a luxurious dark space.
+   Genuinely full-bleed: the stage is position:fixed, inset:0, 100vw x
+   100dvh — the dark pink gradient, the model and the vignette fill the
+   entire viewport edge-to-edge, zero panel borders, zero inset seams,
+   zero framing lines. Header and bottom chrome are overlays. The
+   Three.js renderer is transparent, so the body gradient shows through
+   behind the model. All chrome is English; the subtitle line is
+   Japanese. */
 :root {
   --ink: #1a1a1a;
   --pink-accent: #ff6b9d;
@@ -27,21 +26,30 @@ body {
   overflow: hidden;
 }
 
-/* Stage: the whole viewport, edge to edge. */
+/* Stage: the whole viewport, edge to edge. The Three.js canvas is
+   appended inside this div by viewer.js. */
 #stage {
   position: fixed;
   inset: 0;
   width: 100vw;
   height: 100dvh;
-  display: block;
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
   touch-action: none;
   cursor: grab;
   -webkit-tap-highlight-color: transparent;
   z-index: 1;
 }
 #stage:active { cursor: grabbing; }
+/* The WebGL canvas fades in once the model is loaded (viewer.js adds
+   .ready). It must not be pixelated: this is a smooth 3D model, not
+   the old pixel sprite. */
+#stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+#stage canvas.ready { opacity: 1; }
 
 /* Gentle vignette over the whole viewport (the scene, not the chrome). */
 #vignette {
