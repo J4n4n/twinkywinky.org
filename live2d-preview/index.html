@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Twinky — Live2D preview</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <h1>Twinky</h1>
+    <button id="mute-btn" class="mute-btn" title="Sound on / off" aria-label="Sound on / off"><img class="ic" src="assets/speaker.png" alt=""></button>
+  </header>
+
+  <p id="preview-badge">Pixel Live2D preview — demo only</p>
+
+  <div id="stage-wrap">
+    <canvas id="stage" width="720" height="1000"></canvas>
+  </div>
+
+  <div id="subtitle" aria-live="polite"><span id="sub-done"></span><span id="sub-todo"></span></div>
+  <p id="tap-hint">Tap him to hear him speak</p>
+
+  <footer>twinkywinky.me</footer>
+  <p id="back-link"><a href="../">← Back to the live 3D Twinky</a></p>
+</div>
+
+<script src="voice-lines.js"></script>
+<script src="rig.js"></script>
+<script>
+(function () {
+  'use strict';
+  window.addEventListener('load', function () {
+    if (window.Rig) window.Rig.init();
+  });
+})();
+</script>
+</body>
+</html>

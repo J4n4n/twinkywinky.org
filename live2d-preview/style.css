@@ -1,0 +1,153 @@
+/* Twinky — pixel Live2D preview (DEMO, not the live page).
+   One visual language: pixel — 3px black borders, hard offset shadows,
+   square corners. Dark pink/navy gradient background (same family as
+   the live site). The subtitle is the live site's bottom karaoke line,
+   not a bubble: already-spoken part full white, not-yet-spoken dim. */
+:root {
+  --ink: #1a1a1a;
+  --pink-accent: #ff6b9d;
+  --pink-soft: #ffb3c8;
+  --pink-pale: #ffd6e8;
+  --gold: #ffd94a;
+  --gold-hairline: rgba(255, 217, 74, 0.38);
+  --ink-body: #3a2b32;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(180deg, #150e2c 0%, #2a1544 42%, #4a1d4e 78%, #571f4d 100%);
+  background-attachment: fixed;
+  color: #fff;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+}
+#app {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  padding: 12px 10px calc(20px + env(safe-area-inset-bottom, 0px));
+  gap: 8px;
+}
+
+#top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px;
+}
+#top h1 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.5px;
+}
+.mute-btn {
+  border: 1px solid var(--gold-hairline);
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 999px;
+  padding: 7px;
+  cursor: pointer;
+  font-family: inherit;
+  line-height: 1;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+.mute-btn:active { transform: scale(0.94); }
+.mute-btn .ic { width: 18px; height: 18px; image-rendering: pixelated; display: block; }
+
+/* Small demo badge under the header — this page is a preview, the
+   3D model is still the live character on the home page. */
+#preview-badge {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+}
+
+/* Stage: tall portrait canvas (720x1000) so the full body fits a phone.
+   A soft pink glow behind him on the dark gradient; pixel dots. */
+#stage-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 720 / 1000;
+  border: 3px solid var(--ink);
+  border-radius: 0;
+  box-shadow: 5px 5px 0 var(--ink);
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(255, 107, 157, 0.38) 0%, rgba(255, 107, 157, 0.12) 45%, transparent 70%),
+    radial-gradient(rgba(255, 255, 255, 0.08) 2px, transparent 2.5px),
+    linear-gradient(180deg, #241640 0%, #3d1a50 55%, #4a1e52 100%);
+  background-size: auto, 26px 26px, auto;
+}
+#stage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  touch-action: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Subtitle line (live site's karaoke style, under the stage):
+   already-spoken part full white, not-yet-spoken part dim. */
+#subtitle {
+  max-width: 94%;
+  margin: 0 auto;
+  font-size: clamp(16px, 4.6vw, 22px);
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  white-space: nowrap;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85), 0 0 2px rgba(0, 0, 0, 0.9);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  min-height: 1.4em;
+}
+#subtitle.show { opacity: 1; }
+#subtitle.fade { opacity: 0; }
+#sub-todo { opacity: 0.35; }
+
+#tap-hint {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--pink-soft);
+  letter-spacing: 0.4px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85), 0 0 2px rgba(0, 0, 0, 0.9);
+}
+footer {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: #d8b8d0;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85), 0 0 2px rgba(0, 0, 0, 0.9);
+}
+#back-link {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+}
+#back-link a {
+  color: var(--pink-soft);
+  text-decoration: none;
+  border-bottom: 1px solid var(--pink-soft);
+}
+
+@media (max-width: 640px) {
+  #app { gap: 6px; padding: 10px 10px calc(16px + env(safe-area-inset-bottom, 0px)); }
+  #top h1 { font-size: 20px; }
+  #tap-hint { font-size: 13px; }
+}
