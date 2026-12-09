@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Twinky — twinkywinky.org</title>
+<title>Twinky — twinkywinky.me</title>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/loaders/GLTFLoader.js":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js","three/addons/controls/OrbitControls.js":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js"}}</script>
@@ -16,14 +16,17 @@
   <div id="stage"></div>
   <div id="vignette"></div>
 
+  <!-- The subtitle lives at the TOP now (inside the header), so her
+       line is always visible above the model. The header height is
+       measured by viewer.js, so the model is fitted below it. -->
   <header id="top">
     <h1>Twinky</h1>
+    <div id="subtitle" aria-live="polite"></div>
   </header>
 
   <div id="bottom">
-    <div id="subtitle" aria-live="polite"></div>
     <p id="tap-hint">Drag to turn her — tap her</p>
-    <footer>twinkywinky.org</footer>
+    <footer>twinkywinky.me</footer>
   </div>
 
 <script type="module" src="viewer.js"></script>

@@ -59,7 +59,11 @@ body {
   z-index: 4;
 }
 
-/* Header overlay: title case "Twinky", no letterspacing, no gold rule. */
+/* Header overlay: title case "Twinky" on top, and her subtitle line
+   right below it — the subtitle lives at the TOP of the page now, so
+   it is always visible above the model. The header is a column; the
+   title stays left, the subtitle centres itself. viewer.js measures
+   this header's height and fits the model below it. */
 #top {
   position: fixed;
   top: 0;
@@ -67,8 +71,9 @@ body {
   right: 0;
   z-index: 5;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
   padding: 12px 16px;
   pointer-events: none;
 }
@@ -93,7 +98,7 @@ body {
 .mute-btn:active { transform: scale(0.94); }
 .mute-btn .ic { width: 18px; height: 18px; image-rendering: pixelated; display: block; }
 
-/* Bottom overlay: subtitle, hint, footer — all above the fold. */
+/* Bottom overlay: hint and footer — all above the fold. */
 #bottom {
   position: fixed;
   left: 0;
@@ -119,10 +124,13 @@ body {
 }
 
 /* Subtitle line: plain text, never a bubble. It shows a short playful
-   tap line in her voice and fades out after a few seconds. */
+   tap line in her voice (for the state she is in right now) and fades
+   out after a few seconds. It sits at the TOP of the page, centred
+   under the title, so it is always seen. */
 #subtitle {
+  align-self: center;
   max-width: 94%;
-  font-size: clamp(16px, 4.6vw, 22px);
+  font-size: clamp(17px, 4.8vw, 23px);
   font-weight: 700;
   line-height: 1.4;
   text-align: center;
