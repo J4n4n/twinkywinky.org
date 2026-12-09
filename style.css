@@ -4,8 +4,7 @@
    entire viewport edge-to-edge, zero panel borders, zero inset seams,
    zero framing lines. Header and bottom chrome are overlays. The
    Three.js renderer is transparent, so the body gradient shows through
-   behind the model. All chrome is English; the subtitle line is
-   Japanese. */
+   behind the model. All chrome is English, including the subtitle line. */
 :root {
   --ink: #1a1a1a;
   --pink-accent: #ff6b9d;
@@ -119,9 +118,8 @@ body {
   }
 }
 
-/* Subtitle line: plain text, never a bubble. The already-spoken part is
-   full white; the not-yet-spoken part is dim, so the word-by-word
-   reveal reads as karaoke. */
+/* Subtitle line: plain text, never a bubble. It shows a short playful
+   tap line in her voice and fades out after a few seconds. */
 #subtitle {
   max-width: 94%;
   font-size: clamp(16px, 4.6vw, 22px);
@@ -137,7 +135,6 @@ body {
 }
 #subtitle.show { opacity: 1; }
 #subtitle.fade { opacity: 0; }
-#sub-todo { opacity: 0.35; }
 
 #tap-hint {
   text-align: center;
