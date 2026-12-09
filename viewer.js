@@ -1,10 +1,10 @@
 /* Twinky — 3D character viewer. Replaces the 2D pixel rig (rig.js).
    Three.js r170 via the import map in index.html (same version + CDN
    as the proven ~/workspace/twinkywinky-site/index.html template).
-   Loads twinky.glb (the new SupaVoxel model: rigged, 10k tris, no
-   animation clips — so there is NO clip logic here; idle life comes
-   from OrbitControls auto-rotate, a gentle bob, and a subtle head
-   glance via the Head bone).
+   Loads model_0_ht7f.glb (the pink-haired anime girl: static, single
+   mesh, no skeleton or animation clips — so there is NO clip logic
+   here; idle life comes from OrbitControls auto-rotate, a gentle bob,
+   and no head-bone glance since this model has no bones).
    - The renderer is transparent (alpha): the live site's dark pink
      gradient (body background in style.css) shows through, and the
      vignette overlay still sits on top of the canvas.
@@ -23,8 +23,8 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-var MODEL_URL = 'twinky.glb';
-var LOAD_TIMEOUT_MS = 30000;
+var MODEL_URL = 'model_0_ht7f.glb';
+var LOAD_TIMEOUT_MS = 90000;
 
 var stage = document.getElementById('stage');
 var hintEl = document.getElementById('tap-hint');
@@ -218,7 +218,7 @@ loader.load(MODEL_URL, function (g) {
   loadDone = true;
   clearTimeout(loadTimer);
   if (hintEl) hintEl.textContent = 'Couldn’t load the model — please refresh.';
-  console.error('twinky.glb failed to load', err);
+  console.error('model_0_ht7f.glb failed to load', err);
 });
 
 // ---------- resize (debounced, like rig.js) ----------
