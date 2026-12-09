@@ -14,8 +14,8 @@
      fit above the fold on a phone portrait screen (fov 35).
    - Drag rotates (OrbitControls, damping, auto-rotate when idle,
      resumes ~3 s after release). Tap on the model (raycast, tap not
-     drag) plays a random Rumi Okubo voice line via voice.js and shows
-     its text in #subtitle. The mute button is bound by voice.js.
+     drag) shows a short playful line in her voice in #subtitle — there
+     is no voice at all (no audio, no mute button).
    - Loading: the hint line reads "Loading…" until the model is in,
      then the canvas fades in (.ready) and the hint text is restored.
      A 30 s load timeout shows a plain "please refresh" message. */
@@ -165,7 +165,38 @@ function addGroundShadow() {
   scene.add(ground);
 }
 
-// ---------- tap = speak (raycast; tap, not drag) ----------
+// ---------- tap = a playful line in her voice (raycast; tap, not drag) ----------
+// No voice at all: a tap only writes a short English line into #subtitle,
+// where it stays for 4 s and then fades out. The line is picked at random
+// (never the same one twice in a row) from her in-character reactions —
+// bright, cheerful, teasing, the way she is. A new tap shows a new line.
+var TAP_LINES = [
+  "Hey~! That tickles!",
+  "Poke poke~!",
+  "Hehe~ hi there!",
+  "What~? You called?",
+  "Careful, I'm ticklish!",
+  "You found me~!",
+  "Again~? Okay, okay!",
+  "Hmm~? Something up?"
+];
+var subtitleEl = document.getElementById('subtitle');
+var tapTimer = null;
+var lastLine = -1;
+function showTapLine() {
+  if (!subtitleEl) return;
+  var i;
+  do { i = Math.floor(Math.random() * TAP_LINES.length); } while (i === lastLine && TAP_LINES.length > 1);
+  lastLine = i;
+  subtitleEl.textContent = TAP_LINES[i];
+  subtitleEl.classList.remove('fade');
+  subtitleEl.classList.add('show');
+  if (tapTimer) clearTimeout(tapTimer);
+  tapTimer = setTimeout(function () {
+    subtitleEl.classList.remove('show');
+    subtitleEl.classList.add('fade');
+  }, 4000);
+}
 var ray = new THREE.Raycaster();
 var ptr = new THREE.Vector2();
 var downX = 0, downY = 0, downT = 0;
@@ -183,7 +214,7 @@ renderer.domElement.addEventListener('pointerup', function (e) {
   );
   ray.setFromCamera(ptr, camera);
   if (ray.intersectObject(model, true).length) {
-    if (window.TwinkyVoice) window.TwinkyVoice.speakClip();
+    showTapLine();
   }
 });
 
@@ -213,7 +244,6 @@ loader.load(MODEL_URL, function (g) {
   addGroundShadow();
   renderer.domElement.classList.add('ready');
   if (hintEl) hintEl.textContent = HINT_TEXT;
-  if (window.TwinkyVoice) window.TwinkyVoice.preload();
 }, undefined, function (err) {
   loadDone = true;
   clearTimeout(loadTimer);
@@ -252,7 +282,6 @@ function loop() {
       headBone.rotation.x = headRest.x + Math.sin(t * 0.33 + 1.2) * 0.04;
     }
   }
-  if (window.TwinkyVoice) window.TwinkyVoice.tick(performance.now());
   controls.update();
   renderer.render(scene, camera);
 }
