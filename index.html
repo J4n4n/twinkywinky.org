@@ -6,29 +6,22 @@
 <title>Twinky — twinkywinky.me</title>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="stylesheet" href="style.css">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/loaders/GLTFLoader.js":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js","three/addons/controls/OrbitControls.js":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js"}}</script>
 </head>
 <body>
-  <!-- Full-bleed stage: the Three.js canvas fills the whole viewport
-       (100vw x 100dvh). Header and bottom chrome are overlays on top
-       of it. The renderer is transparent, so the dark pink gradient
-       body background shows through behind the model. -->
-  <div id="stage"></div>
-  <div id="vignette"></div>
-
-  <!-- The subtitle lives at the TOP now (inside the header), so her
-       line is always visible above the model. The header height is
-       measured by viewer.js, so the model is fitted below it. -->
-  <header id="top">
-    <h1>Twinky</h1>
-    <div id="subtitle" aria-live="polite"></div>
-  </header>
-
-  <div id="bottom">
-    <p id="tap-hint">Drag to turn her — tap her</p>
-    <footer>twinkywinky.me</footer>
-  </div>
-
-<script type="module" src="viewer.js"></script>
+  <!-- The profile avatar, exactly as on the profile: a circular video
+       that loops idle (standing) -> working (laptop + headphones).
+       The clips are the clean avatar videos (dark background inside
+       the circle, like the profile). Only the site background is kept
+       from the old site; everything else is the profile. -->
+  <main id="profile">
+    <div id="avatar-circle">
+      <video id="video-idle" src="avatar-idle.mp4" autoplay muted playsinline preload="auto"></video>
+      <video id="video-working" src="avatar-working.mp4" muted playsinline preload="auto"></video>
+    </div>
+    <h1 id="avatar-name">Twinky</h1>
+    <p id="avatar-status" aria-live="polite"></p>
+  </main>
+  <footer>twinkywinky.me</footer>
+<script src="profile.js"></script>
 </body>
 </html>
