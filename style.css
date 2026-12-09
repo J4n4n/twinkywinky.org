@@ -1,9 +1,9 @@
 /* Twinky — the profile avatar on the site background.
-   The avatar is a circular video (like the profile picture): it loops
-   idle (standing) -> working (laptop + headphones). The clips have a
-   dark background inside the circle, exactly like the profile. Only
-   the site background is kept from the old site; everything else is
-   the profile. */
+   ONE character in a circle: a single 25 s loop video with ALL her
+   states (idle, working, making something, milestone, waking). The
+   clip has a dark background inside the circle, exactly like the
+   profile. Only the site background is kept from the old site;
+   everything else is the profile. */
 :root {
   --pink-soft: #ffb3c8;
 }
@@ -31,8 +31,9 @@ body {
   padding: 16px;
 }
 
-/* The circular avatar. The videos are square (480x480); the circle
-   crops them exactly like a profile picture. */
+/* The circular avatar. The video is square (480x480); the circle
+   crops it exactly like a profile picture. Exactly one video element
+   exists on the page. */
 #avatar-circle {
   position: relative;
   width: min(78vw, 420px);
@@ -50,13 +51,6 @@ body {
   object-fit: cover;
   display: block;
 }
-/* The working clip is hidden until the circle gets .working. (Scoped to
-   the circle: #avatar-circle video sets display:block with higher
-   specificity than a bare #video-working, so a bare rule would lose
-   and the working clip would paint on top of idle.) */
-#avatar-circle #video-working { display: none; }
-#avatar-circle.working #video-idle { display: none; }
-#avatar-circle.working #video-working { display: block; }
 
 #avatar-name {
   font-size: clamp(26px, 7vw, 34px);

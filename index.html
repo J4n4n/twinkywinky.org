@@ -8,15 +8,15 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- The profile avatar, exactly as on the profile: a circular video
-       that loops idle (standing) -> working (laptop + headphones).
-       The clips are the clean avatar videos (dark background inside
-       the circle, like the profile). Only the site background is kept
+  <!-- The profile avatar, exactly as on the profile: ONE character in a
+       circle, looping through ALL her states in a single 25 s video —
+       idle (standing), working (laptop + headphones), making something
+       (glowing orb), milestone (star wand), waking (stretch). One video
+       element, one page, one loop. Only the site background is kept
        from the old site; everything else is the profile. -->
   <main id="profile">
     <div id="avatar-circle">
-      <video id="video-idle" src="avatar-idle.mp4" autoplay muted playsinline preload="auto"></video>
-      <video id="video-working" src="avatar-working.mp4" muted playsinline preload="auto"></video>
+      <video id="avatar-video" src="avatar-loop.mp4" loop autoplay muted playsinline preload="auto"></video>
     </div>
     <h1 id="avatar-name">Twinky</h1>
     <p id="avatar-status" aria-live="polite"></p>
